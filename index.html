@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autodesk Access — Update Flow Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Screen 1: OS reminder notification -->
+  <section class="screen is-active" id="screen-1" aria-label="Screen 1: View updates reminder">
+    <div class="desktop">
+      <aside class="os-toast os-toast--image os-toast--reminder" id="toast-reminder" aria-live="polite">
+        <img class="os-toast__image" src="assets/os-toast-reminder.png" width="378" alt="Autodesk Access — Update today, Nov 12, 4:00 PM. Close your products, turn off sleep mode, and plug in your device before the scheduled update." />
+        <div class="os-toast__hit-area" aria-hidden="true">
+          <button type="button" class="os-toast__hit os-toast__hit--view-updates" id="view-updates-btn" aria-label="View updates"></button>
+          <button type="button" class="os-toast__hit os-toast__hit--postpone" aria-label="Postpone to next day"></button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Screen 2: Access open, 2 Civil 3D updates in progress -->
+  <section class="screen" id="screen-2" aria-label="Screen 2: Updates in progress">
+    <div class="desktop">
+      <div class="access-window" id="access-window">
+        <header class="access-titlebar">
+          <div class="access-titlebar__brand">
+            <img src="assets/access-icon.png" alt="" />
+            <span>Autodesk Access</span>
+          </div>
+          <div class="access-titlebar__spacer"></div>
+          <span class="access-titlebar__badge">Admin-managed</span>
+          <button type="button" class="access-titlebar__help" aria-label="Help">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.2c-.8.5-1.5 1.2-1.5 2.3" stroke-linecap="round"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>
+          </button>
+          <span class="access-titlebar__avatar" aria-label="User VL">VL</span>
+          <div class="access-titlebar__controls">
+            <button type="button" aria-label="Minimize">&#xE921;</button>
+            <button type="button" aria-label="Maximize">&#xE922;</button>
+            <button type="button" aria-label="Close">&#xE8BB;</button>
+          </div>
+        </header>
+
+        <div class="access-page">
+          <div class="center-content">
+            <div class="manage-user-header">
+              <div class="dhig-toggle-group" role="tablist" aria-label="Update schedule">
+                <button type="button" class="dhig-toggle is-selected" role="tab" aria-selected="true">Scheduled</button>
+                <button type="button" class="dhig-toggle" role="tab" aria-selected="false">Unscheduled</button>
+              </div>
+              <div class="manage-user-header__right">
+                <button type="button" class="dhig-btn dhig-btn--text">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  View Schedule
+                </button>
+                <button type="button" class="dhig-btn dhig-btn--contained">Update all (2)</button>
+              </div>
+            </div>
+
+            <div class="access-content">
+              <div class="schedule-group" id="civil-update-card">
+                <div class="schedule-group__header">
+                  <h2>Next update: Nov 12, 2024, at 4:00 PM</h2>
+                  <button type="button" class="schedule-group__more" aria-label="More options">•••</button>
+                </div>
+                <div class="schedule-group__body">
+                  <div class="update-card" id="update-row-1">
+                    <div class="update-card__main">
+                      <img class="update-card__icon" src="assets/civil-3d.png" alt="Civil 3D" />
+                      <div class="update-card__info">
+                        <p class="update-card__name">Civil 3D 2024.1</p>
+                        <p class="update-card__meta">v 2023.3 - 18.9 GB<br />Released: Sept 02, 2024</p>
+                      </div>
+                    </div>
+                    <div class="update-card__descriptions update-card__descriptions--status">
+                      <div class="update-card__progress-wrap" id="progress-wrap-1">
+                        <div class="dhig-progress" role="progressbar" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100" aria-label="Update progress">
+                          <div class="dhig-progress__fill" id="progress-fill-1" style="width: 37%"></div>
+                        </div>
+                        <div class="update-card__status-label">
+                          <span>Updating...</span>
+                          <span id="progress-percent-1">37%</span>
+                        </div>
+                      </div>
+                      <p class="update-card__complete is-hidden" id="complete-label-1">Update complete</p>
+                    </div>
+                    <div class="update-card__actions">
+                      <button type="button" class="dhig-btn dhig-btn--outlined is-disabled" id="cancel-btn-1">Cancel</button>
+                    </div>
+                  </div>
+
+                  <hr class="update-divider" style="display:block" />
+
+                  <div class="update-card" id="update-row-2">
+                    <div class="update-card__main">
+                      <img class="update-card__icon" src="assets/civil-3d.png" alt="Civil 3D" />
+                      <div class="update-card__info">
+                        <p class="update-card__name">Civil 3D 2024.2</p>
+                        <p class="update-card__meta">v 2024.0.1 - 18.9 GB<br />Released: Oct 02, 2024</p>
+                      </div>
+                    </div>
+                    <div class="update-card__descriptions update-card__descriptions--status">
+                      <p class="update-card__waiting" id="waiting-label-2">Waiting to update...</p>
+                      <div class="update-card__progress-wrap is-hidden" id="progress-wrap-2">
+                        <div class="dhig-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Update progress">
+                          <div class="dhig-progress__fill" id="progress-fill-2" style="width: 0%"></div>
+                        </div>
+                        <div class="update-card__status-label">
+                          <span>Updating...</span>
+                          <span id="progress-percent-2">0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="schedule-group">
+                <div class="schedule-group__header">
+                  <h2>Jan 12, 2024, at 4:00 PM</h2>
+                  <button type="button" class="schedule-group__more" aria-label="More options">•••</button>
+                </div>
+                <div class="schedule-group__body">
+                  <div class="update-card">
+                    <div class="update-card__main">
+                      <img class="update-card__icon" src="assets/autocad.png" alt="AutoCAD" />
+                      <div class="update-card__info">
+                        <p class="update-card__name">AutoCAD 2024.1</p>
+                        <p class="update-card__meta">v 2023.3 - 18.9 GB<br />Released: Jun 13, 2024</p>
+                      </div>
+                    </div>
+                    <div class="update-card__descriptions">
+                      <span class="dhig-badge">Critical</span>
+                      <p class="update-card__description">Lorem ipsum dolor sit amet consectetur. Et amet cursus urna aliquet leo pretium. Mauris justo facilisis diam volutpat... <span class="link">Show more</span></p>
+                      <a class="update-card__link" href="#">Release notes</a>
+                    </div>
+                    <div class="update-card__actions">
+                      <button type="button" class="dhig-btn dhig-btn--outlined">Update</button>
+                    </div>
+                  </div>
+
+                  <hr class="update-divider" style="display:block" />
+
+                  <div class="update-card">
+                    <div class="update-card__main">
+                      <img class="update-card__icon" src="assets/autocad-arch.png" alt="AutoCAD Architecture" />
+                      <div class="update-card__info">
+                        <p class="update-card__name">AutoCAD 2024.2</p>
+                        <p class="update-card__meta">v 2024.0.1 - 18.9 GB<br />Released: Sep 13, 2024</p>
+                      </div>
+                    </div>
+                    <div class="update-card__descriptions">
+                      <p class="update-card__description">Lorem ipsum dolor sit amet consectetur. Et amet cursus urna aliquet leo pretium. Mauris justo facilisis diam volutpat volutpat urna... <span class="link">Show more</span></p>
+                      <a class="update-card__link" href="#">Release notes</a>
+                    </div>
+                    <div class="update-card__actions">
+                      <button type="button" class="dhig-btn dhig-btn--outlined">Update</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Updates complete, Civil 3D card removed, OS notification -->
+  <section class="screen" id="screen-3" aria-label="Screen 3: Updates installed">
+    <div class="desktop">
+      <div class="access-window">
+        <header class="access-titlebar">
+          <div class="access-titlebar__brand">
+            <img src="assets/access-icon.png" alt="" />
+            <span>Autodesk Access</span>
+          </div>
+          <div class="access-titlebar__spacer"></div>
+          <span class="access-titlebar__badge">Admin-managed</span>
+          <button type="button" class="access-titlebar__help" aria-label="Help">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.2c-.8.5-1.5 1.2-1.5 2.3" stroke-linecap="round"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>
+          </button>
+          <span class="access-titlebar__avatar" aria-label="User VL">VL</span>
+          <div class="access-titlebar__controls">
+            <button type="button" aria-label="Minimize">&#xE921;</button>
+            <button type="button" aria-label="Maximize">&#xE922;</button>
+            <button type="button" aria-label="Close">&#xE8BB;</button>
+          </div>
+        </header>
+
+        <div class="access-page">
+          <div class="center-content">
+            <div class="manage-user-header">
+              <div class="dhig-toggle-group" role="tablist" aria-label="Update schedule">
+                <button type="button" class="dhig-toggle is-selected" role="tab" aria-selected="true">Scheduled</button>
+                <button type="button" class="dhig-toggle" role="tab" aria-selected="false">Unscheduled</button>
+              </div>
+              <div class="manage-user-header__right">
+                <button type="button" class="dhig-btn dhig-btn--text">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  View Schedule
+                </button>
+                <button type="button" class="dhig-btn dhig-btn--contained">Update all (2)</button>
+              </div>
+            </div>
+
+            <div class="access-content">
+              <div class="schedule-group">
+                <div class="schedule-group__header">
+                  <h2>Jan 12, 2024, at 4:00 PM</h2>
+                  <button type="button" class="schedule-group__more" aria-label="More options">•••</button>
+                </div>
+                <div class="schedule-group__body">
+                  <div class="update-card">
+                    <div class="update-card__main">
+                      <img class="update-card__icon" src="assets/autocad.png" alt="AutoCAD" />
+                      <div class="update-card__info">
+                        <p class="update-card__name">AutoCAD 2024.1</p>
+                        <p class="update-card__meta">v 2023.3 - 18.9 GB<br />Released: Jun 13, 2024</p>
+                      </div>
+                    </div>
+                    <div class="update-card__descriptions">
+                      <span class="dhig-badge">Critical</span>
+                      <p class="update-card__description">Lorem ipsum dolor sit amet consectetur. Et amet cursus urna aliquet leo pretium. Mauris justo facilisis diam volutpat... <span class="link">Show more</span></p>
+                      <a class="update-card__link" href="#">Release notes</a>
+                    </div>
+                    <div class="update-card__actions">
+                      <button type="button" class="dhig-btn dhig-btn--outlined">Update</button>
+                    </div>
+                  </div>
+
+                  <hr class="update-divider" style="display:block" />
+
+                  <div class="update-card">
+                    <div class="update-card__main">
+                      <img class="update-card__icon" src="assets/autocad-arch.png" alt="AutoCAD Architecture" />
+                      <div class="update-card__info">
+                        <p class="update-card__name">AutoCAD 2024.2</p>
+                        <p class="update-card__meta">v 2024.0.1 - 18.9 GB<br />Released: Sep 13, 2024</p>
+                      </div>
+                    </div>
+                    <div class="update-card__descriptions">
+                      <p class="update-card__description">Lorem ipsum dolor sit amet consectetur. Et amet cursus urna aliquet leo pretium. Mauris justo facilisis diam volutpat volutpat urna... <span class="link">Show more</span></p>
+                      <a class="update-card__link" href="#">Release notes</a>
+                    </div>
+                    <div class="update-card__actions">
+                      <button type="button" class="dhig-btn dhig-btn--outlined">Update</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="os-toast os-toast--image os-toast--complete is-hidden" id="toast-complete" aria-live="polite">
+        <img class="os-toast__image" src="assets/os-toast-complete.png" width="378" alt="Autodesk Access — 2 updates installed" />
+        <div class="os-toast__hit-area" aria-hidden="true">
+          <button type="button" class="os-toast__hit os-toast__hit--view-updates-full" aria-label="View updates"></button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

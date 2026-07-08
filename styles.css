@@ -1,0 +1,634 @@
+/* DHIG + ada-ui aligned prototype styles */
+@import url("https://swc.autodesk.com/pharmacopeia/fonts/dhig2021.css");
+
+:root {
+  --font-family: "Artifakt Element", "ArtifaktElement", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-page-bg: #f5f5f5;
+  --color-background-panel: #f9f9f9;
+  --color-background: #ffffff;
+  --color-ink-on-background: #000000;
+  --color-ink-on-background-60: rgba(0, 0, 0, 0.6);
+  --color-ink-on-fill-primary: #ffffff;
+  --color-fill-primary: #000000;
+  --color-fill-engage: #5f60ff;
+  --color-divider-0: #e5e5e5;
+  --color-detail-1-20: rgba(204, 204, 204, 0.2);
+  --color-detail-1-opaque: #cccccc;
+  --color-accent-gold: #ffc21a;
+  --color-charcoal-500: #999999;
+  --content-padding-x: 47px;
+  --radius-medium: 4px;
+  --radius-large: 8px;
+  --radius-window: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  color: var(--color-ink-on-background);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.screen.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Windows desktop backdrop */
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000 url("assets/windows-desktop.png") center / cover no-repeat;
+}
+
+/* OS notification toast */
+.os-toast {
+  position: absolute;
+  right: 0;
+  bottom: 60px;
+  width: 378px;
+  font-family: "Segoe UI", var(--font-family);
+}
+
+.os-toast.is-hidden {
+  display: none;
+}
+
+/* Image-based notifications — pixel-perfect match to design assets */
+.os-toast--image {
+  position: absolute;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+  line-height: 0;
+}
+
+.os-toast__image {
+  display: block;
+  width: 378px;
+  height: auto;
+  border-radius: 3px;
+}
+
+.os-toast__hit-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.os-toast__hit {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.os-toast__hit:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.os-toast__hit.is-pressed {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body.is-autoplay .os-toast__hit {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Reminder toast button positions — measured from os-toast-reminder.png (1024×631) */
+.os-toast--reminder .os-toast__hit--view-updates {
+  left: 6.35%;
+  top: 72.11%;
+  width: 43.16%;
+  height: 7.29%;
+  border-radius: 3px;
+}
+
+.os-toast--reminder .os-toast__hit--postpone {
+  left: 50.49%;
+  top: 72.11%;
+  width: 43.16%;
+  height: 7.29%;
+  border-radius: 3px;
+}
+
+/* Complete toast button position — measured from os-toast-complete.png (1024×432) */
+.os-toast--complete .os-toast__hit--view-updates-full {
+  left: 6.45%;
+  top: 59.95%;
+  width: 87.11%;
+  height: 21.3%;
+  border-radius: 3px;
+}
+
+/* Autodesk Access window — Figma frame + ada-ui shell */
+.access-window {
+  position: absolute;
+  left: 13.4%;
+  top: 4.7%;
+  width: min(1024px, 61.2vw);
+  height: min(771px, 82vh);
+  border-radius: var(--radius-window);
+  box-shadow: 0 3px 0 #000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-page-bg);
+}
+
+.access-window.is-hidden {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .access-window {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1024px, calc(100vw - 32px));
+  }
+}
+
+/* ada-ui topBar */
+.access-titlebar {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  background: #000;
+  color: #fff;
+  padding-left: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.access-titlebar__brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.access-titlebar__brand img {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  margin-top: 1px;
+}
+
+.access-titlebar__brand span {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.access-titlebar__spacer {
+  flex: 1;
+}
+
+.access-titlebar__badge {
+  background: var(--color-detail-1-opaque);
+  color: #000;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: 1000px;
+  margin-right: 10px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.access-titlebar__help {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: #fff;
+  margin-right: 10px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.access-titlebar__help svg {
+  width: 24px;
+  height: 24px;
+}
+
+.access-titlebar__avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-accent-gold);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-right: 10px;
+}
+
+.access-titlebar__controls {
+  display: flex;
+  height: 48px;
+  margin-right: 0;
+}
+
+.access-titlebar__controls button {
+  width: 46px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets", sans-serif;
+  font-size: 10px;
+}
+
+.access-titlebar__controls button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.access-titlebar__controls button:last-child:hover {
+  background: #e81123;
+}
+
+/* ada-ui manageUserSectionHeader */
+.access-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-page-bg);
+}
+
+.center-content {
+  max-width: 1430px;
+  margin: 0 auto;
+  padding: 0 var(--content-padding-x);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.manage-user-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 26px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.manage-user-header__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ada-ui updateTypeToggleGroup */
+.dhig-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--color-divider-0);
+  border-radius: var(--radius-medium);
+  background: var(--color-detail-1-20);
+  overflow: hidden;
+}
+
+.dhig-toggle {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 4px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--color-ink-on-background-60);
+  transition: all 0.15s ease-in-out;
+}
+
+.dhig-toggle:hover:not(.is-selected) {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dhig-toggle.is-selected {
+  background: #fff;
+  color: var(--color-ink-on-background);
+  border-color: var(--color-ink-on-background);
+  border-radius: var(--radius-medium);
+  margin: -1px;
+  z-index: 1;
+}
+
+.dhig-toggle.is-selected:hover {
+  background: #f8f8f8;
+}
+
+/* DHIG buttons */
+.dhig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-medium);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dhig-btn--text {
+  background: transparent;
+  color: var(--color-ink-on-background);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 8px 20px;
+}
+
+.dhig-btn--contained {
+  background: var(--color-fill-primary);
+  color: var(--color-ink-on-fill-primary);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 4px 12px;
+  min-width: 64px;
+}
+
+.dhig-btn--outlined {
+  background: transparent;
+  color: var(--color-ink-on-background);
+  border-color: var(--color-fill-primary);
+  font-size: 14px;
+  line-height: 18px;
+  padding: 3px 12px;
+  min-width: 72px;
+  height: 32px;
+}
+
+.dhig-btn--outlined.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.dhig-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ada-ui updateContentScrollable */
+.access-content {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 18px;
+  padding-right: 4px;
+  padding-top: 2px;
+  padding-bottom: 32px;
+}
+
+.access-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.access-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.access-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* ada-ui scheduleGroup */
+.schedule-group {
+  margin-bottom: 16px;
+}
+
+.schedule-group.is-removing {
+  animation: card-remove 0.4s ease forwards;
+}
+
+@keyframes card-remove {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+}
+
+.schedule-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  background: var(--color-background-panel);
+  margin-bottom: -3px;
+}
+
+.schedule-group__header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.schedule-group__more {
+  background: none;
+  border: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-ink-on-background);
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.schedule-group__body {
+  padding: 16px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(0, 0, 0, 0.5);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ada-ui updateCard */
+.update-card {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.update-card + .update-divider {
+  display: block;
+}
+
+.update-divider {
+  display: none;
+  height: 1px;
+  background: var(--color-divider-0);
+  margin: 0;
+  border: none;
+  flex-shrink: 0;
+}
+
+.update-card__main {
+  display: flex;
+  gap: 9px;
+  width: 279px;
+  flex-shrink: 0;
+}
+
+.update-card__icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.update-card__info {
+  width: 234px;
+}
+
+.update-card__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.update-card__meta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.update-card__descriptions {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.update-card__descriptions--status {
+  justify-content: center;
+}
+
+.update-card__progress-wrap {
+  width: 295px;
+}
+
+.dhig-progress {
+  height: 3px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dhig-progress__fill {
+  height: 100%;
+  background: #000;
+  width: 0%;
+}
+
+.update-card__status-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 18px;
+  margin-top: 8px;
+  width: 295px;
+}
+
+.update-card__complete {
+  font-size: 14px;
+  line-height: 18px;
+  margin: 0;
+  color: var(--color-ink-on-background-60);
+}
+
+.update-card__waiting {
+  font-size: 14px;
+  line-height: 18px;
+  margin: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.dhig-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-fill-engage);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+  height: 16px;
+  padding: 0 8px;
+  border-radius: 1000px;
+  margin-bottom: 4px;
+}
+
+.update-card__description {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 498px;
+}
+
+.update-card__description .link {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.update-card__link {
+  font-size: 14px;
+  text-decoration: underline;
+  color: var(--color-ink-on-background);
+  margin-top: 2px;
+}
+
+.update-card__actions {
+  min-width: 72px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: center;
+}
