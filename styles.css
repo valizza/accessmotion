@@ -121,8 +121,20 @@ button {
   border-radius: 3px;
 }
 
-.os-toast__hit:hover {
+.os-toast__hit--postpone:hover {
   background: rgba(255, 255, 255, 0.06);
+}
+
+.os-toast__hit--view-updates:hover,
+.os-toast__hit--view-updates:active,
+.os-toast__hit--view-updates:focus,
+.os-toast__hit--view-updates:focus-visible,
+.os-toast__hit--view-updates-full:hover,
+.os-toast__hit--view-updates-full:active,
+.os-toast__hit--view-updates-full:focus,
+.os-toast__hit--view-updates-full:focus-visible {
+  background: transparent;
+  outline: none;
 }
 
 /* Reminder toast button positions — measured from os-toast-reminder.png (1024×631) */
@@ -262,13 +274,31 @@ button {
 }
 
 .access-titlebar__controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 46px;
   height: 48px;
+  padding: 0;
   border: none;
   background: transparent;
   color: #fff;
-  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets", sans-serif;
-  font-size: 10px;
+}
+
+.access-titlebar__controls button img {
+  display: block;
+  pointer-events: none;
+}
+
+.access-titlebar__controls button[aria-label="Minimize"] img {
+  width: 10px;
+  height: auto;
+}
+
+.access-titlebar__controls button[aria-label="Maximize"] img,
+.access-titlebar__controls button[aria-label="Close"] img {
+  width: 10px;
+  height: 10px;
 }
 
 .access-titlebar__controls button:hover {
