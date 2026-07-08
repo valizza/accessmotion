@@ -12,10 +12,12 @@
   <section class="screen is-active" id="screen-1" aria-label="Screen 1: View updates reminder">
     <div class="desktop">
       <aside class="os-toast os-toast--image os-toast--reminder" id="toast-reminder" aria-live="polite">
-        <img class="os-toast__image" src="assets/os-toast-reminder.png" width="378" alt="Autodesk Access — Update today, Nov 12, 4:00 PM. Close your products, turn off sleep mode, and plug in your device before the scheduled update." />
-        <div class="os-toast__hit-area" aria-hidden="true">
-          <button type="button" class="os-toast__hit os-toast__hit--view-updates" id="view-updates-btn" aria-label="View updates"></button>
-          <button type="button" class="os-toast__hit os-toast__hit--postpone" aria-label="Postpone to next day"></button>
+        <div class="os-toast__frame">
+          <img class="os-toast__image" src="assets/os-toast-reminder.png" width="378" alt="Autodesk Access — Update today, Nov 12, 4:00 PM. Close your products, turn off sleep mode, and plug in your device before the scheduled update." />
+          <div class="os-toast__hit-area" aria-hidden="true">
+            <button type="button" class="os-toast__hit os-toast__hit--view-updates" id="view-updates-btn" aria-label="View updates"></button>
+            <button type="button" class="os-toast__hit os-toast__hit--postpone" aria-label="Postpone to next day"></button>
+          </div>
         </div>
       </aside>
     </div>
@@ -257,9 +259,11 @@
       </div>
 
       <aside class="os-toast os-toast--image os-toast--complete is-hidden" id="toast-complete" aria-live="polite">
-        <img class="os-toast__image" src="assets/os-toast-complete.png" width="378" alt="Autodesk Access — 2 updates installed" />
-        <div class="os-toast__hit-area" aria-hidden="true">
-          <button type="button" class="os-toast__hit os-toast__hit--view-updates-full" aria-label="View updates"></button>
+        <div class="os-toast__frame">
+          <img class="os-toast__image" src="assets/os-toast-complete.png" width="378" alt="Autodesk Access — 2 updates installed" />
+          <div class="os-toast__hit-area" aria-hidden="true">
+            <button type="button" class="os-toast__hit os-toast__hit--view-updates-full" aria-label="View updates"></button>
+          </div>
         </div>
       </aside>
     </div>
