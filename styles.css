@@ -114,15 +114,6 @@ button {
   background: rgba(255, 255, 255, 0.06);
 }
 
-.os-toast__hit.is-pressed {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-body.is-autoplay .os-toast__hit {
-  pointer-events: none;
-  cursor: default;
-}
-
 /* Reminder toast button positions — measured from os-toast-reminder.png (1024×631) */
 .os-toast--reminder .os-toast__hit--view-updates {
   left: 6.35%;

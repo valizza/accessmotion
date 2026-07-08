@@ -18,9 +18,6 @@
   const progressPercent2 = document.getElementById("progress-percent-2");
 
   const TIMING = {
-    SCREEN1_HOLD_MS: 2800,
-    VIEW_UPDATES_PRESS_MS: 220,
-    SCREEN_TRANSITION_MS: 350,
     PROGRESS_ROW1_MS: 880,
     PROGRESS_ROW2_MS: 1400,
     PAUSE_AFTER_ROW1_MS: 200,
@@ -28,21 +25,15 @@
     PAUSE_BEFORE_REMOVE_MS: 250,
     CARD_REMOVE_MS: 400,
     PAUSE_BEFORE_SCREEN3_MS: 300,
-    SCREEN3_HOLD_MS: 3200,
-    LOOP_PAUSE_MS: 1200,
   };
 
   let currentScreen = 1;
-  let sequenceId = 0;
+  let isAnimating = false;
 
   function delay(ms) {
     return new Promise((resolve) => {
       window.setTimeout(resolve, ms);
     });
-  }
-
-  function isCancelled(token) {
-    return token !== sequenceId;
   }
 
   function showScreen(index) {
@@ -55,6 +46,7 @@
       showCompletedState();
     } else if (index === 2) {
       showUpdatingState();
+      startUpdateAnimation();
     } else {
       showReminderState();
     }
@@ -148,14 +140,7 @@
     if (cancelBtn1) cancelBtn1.classList.add("is-hidden");
   }
 
-  async function simulateViewUpdatesPress() {
-    if (!viewUpdatesBtn) return;
-    viewUpdatesBtn.classList.add("is-pressed");
-    await delay(TIMING.VIEW_UPDATES_PRESS_MS);
-    viewUpdatesBtn.classList.remove("is-pressed");
-  }
-
-  async function runUpdateAnimation(token) {
+  async function runUpdateAnimation() {
     resetUpdateRows();
 
     await animateProgress(
@@ -165,15 +150,11 @@
       100,
       TIMING.PROGRESS_ROW1_MS
     );
-    if (isCancelled(token)) return;
 
     await delay(TIMING.PAUSE_AFTER_ROW1_MS);
-    if (isCancelled(token)) return;
-
     showRow1Complete();
 
     await delay(TIMING.PAUSE_BEFORE_ROW2_MS);
-    if (isCancelled(token)) return;
 
     if (waitingLabel2) waitingLabel2.classList.add("is-hidden");
     if (progressWrap2) progressWrap2.classList.remove("is-hidden");
@@ -185,56 +166,30 @@
       100,
       TIMING.PROGRESS_ROW2_MS
     );
-    if (isCancelled(token)) return;
 
     await delay(TIMING.PAUSE_BEFORE_REMOVE_MS);
-    if (isCancelled(token)) return;
 
     if (civilCard) {
       civilCard.classList.add("is-removing");
       await delay(TIMING.CARD_REMOVE_MS);
     }
-    if (isCancelled(token)) return;
 
     await delay(TIMING.PAUSE_BEFORE_SCREEN3_MS);
-    if (isCancelled(token)) return;
-
+    isAnimating = false;
     showScreen(3);
   }
 
-  async function playSequence() {
-    const token = ++sequenceId;
-    document.body.classList.add("is-autoplay");
-
-    while (!isCancelled(token)) {
-      showScreen(1);
-      await delay(TIMING.SCREEN1_HOLD_MS);
-      if (isCancelled(token)) return;
-
-      await simulateViewUpdatesPress();
-      if (isCancelled(token)) return;
-
-      showScreen(2);
-      await delay(TIMING.SCREEN_TRANSITION_MS);
-      if (isCancelled(token)) return;
-
-      await runUpdateAnimation(token);
-      if (isCancelled(token)) return;
-
-      await delay(TIMING.SCREEN3_HOLD_MS);
-      if (isCancelled(token)) return;
-
-      await delay(TIMING.LOOP_PAUSE_MS);
-    }
+  function startUpdateAnimation() {
+    if (isAnimating) return;
+    isAnimating = true;
+    runUpdateAnimation();
   }
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      sequenceId += 1;
-    } else {
-      playSequence();
+  viewUpdatesBtn.addEventListener("click", () => {
+    if (currentScreen === 1) {
+      showScreen(2);
     }
   });
 
-  playSequence();
+  showScreen(1);
 })();
